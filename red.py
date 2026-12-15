@@ -39,6 +39,40 @@ def asignar_conexiones(routers, dispositivos):
             dispositivo.router = buscar_mejor_router(dispositivo, routers, dispositivos)
 
 
+def estado_red(routers, dispositivos):
+    estado_routers = []
+    sin_conexion = []
+
+    for router in routers:
+        conectados = []
+
+        for dispositivo in dispositivos:
+            if dispositivo.router == router.nombre:
+                conectados.append(dispositivo.nombre)                
+
+        cantidad = len(conectados)
+        ocupacion = (cantidad / router.capacidad) * 100
+
+        informacion = {
+            "nombre": router.nombre,
+            "activo": router.activo,
+            "capacidad": router.capacidad,
+            "conectados": conectados,
+            "cantidad": cantidad,
+            "ocupacion": round(ocupacion, 2)
+        }
+
+        estado_routers.append(informacion)
+
+    for dispositivo in dispositivos:
+        if dispositivo.router is None:
+            sin_conexion.append(dispositivo.nombre)
+
+    return {
+        "routers": estado_routers,
+        "sin_conexion": sin_conexion
+    }
+
 # PRUEBAS
 
 if __name__ == "__main__":
@@ -54,6 +88,14 @@ if __name__ == "__main__":
     dispositivos = [dispositivo1, dispositivo2, dispositivo3]
     # Ejecutar el algoritmo
     asignar_conexiones(routers, dispositivos)
+    
     # Mostrar resultados
     for dispositivo in dispositivos:
         print(dispositivo.nombre, dispositivo.router)
+
+        estado = estado_red(routers, dispositivos)
+
+    for informacion in estado["routers"]:
+        print(informacion)
+
+    print("Sin conexion:", estado["sin_conexion"])

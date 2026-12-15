@@ -1,5 +1,5 @@
 # 22_Wiflow_Musta_Simon
-En este archivo readme habra constancia de todos los pasos a seguir, cuales se han completado los problemas e incidencias con las que nos hemos encontrado, en que momentos hemos utilizado IA, y mas, con tal de ayudarnos para mas tarde hacer la memoria.
+En este archivo readme habra constancia de todos los pasos a seguir, cuales se han completado, los problemas e incidencias con las que nos hemos encontrado, en que momentos hemos utilizado IA, y mas, con tal de ayudarnos para mas tarde hacer la memoria.
 
 Abajo del todo del archivo indicaremos paso a paso como ejecutar nuestro pequeño programa.
 
@@ -20,53 +20,68 @@ He utilizado algo de IA para poder guiarme de cuantos archivos necesitaremos par
     - red.json (Datos guardados y ejemplo de simulación.)
     - README.md (Descripción e instrucciones de ejecución.)
 
-# PASOS DE DESARROLLO (M = Musta, S = Simon)
-1. (M) CREAR LAS CLASES (red.py)
-    - [X] Crear la clase Router (nombre, capacidad y estado).
-    - [X] Crear la clase Dispositivo (nombre, señales y router asociado).
-    - [X] Inicializar los atributos mediante __init__ y self.
-    - [X] Crear objetos de ejemplo para comprobar las clases.
+# PASOS DE DESARROLLO
 
-        (Se ha utilizado IA para hacer las pruebas de objetos mas rapidamente. Se ha eliminado debido a que son pruebas para comprobar la funcionalidad del codigo)
+## L3 - VERSIÓN BETA
+(Usos de IA:
+    - Ayuda para algunos errores simples de codigo
+    - Organizar los pasos entre yo y mi compañero
+    - Organizar el desarrollo para poder separar las entregas entre la beta y la definitiva)
     
-2. (M) PROGRAMAR EL ALGORITMO DE CONEXIÓN (red.py)
-    - [X] Crear una función para contar los dispositivos conectados a un router.
-    - [X] Crear una función para buscar el mejor router disponible.
-    - [X] Descartar los routers averiados, llenos o sin cobertura.
-    - [X] Comparar las intensidades de señal de los routers disponibles.
-    - [X] Crear una función para asignar las conexiones a los dispositivos.
-    - [X] Comprobar que el algoritmo funciona correctamente.
+Empezamos creando las clases Router y Dispositivo para poder representar los diferentes elementos de nuestra red. De esta manera, cada objeto tendrá sus propios atributos y podremos trabajar con diferentes routers y dispositivos de forma organizada.
+
+1. CREAR LAS CLASES (red.py)
+    - [x] Crear la clase Router (nombre, capacidad y estado).
+    - [x] Crear la clase Dispositivo (nombre, señales y router asociado).
+    - [x] Inicializar los atributos mediante __init__ y self.
+    - [x] Crear objetos de ejemplo para comprobar las clases.
+
+Creamos las funciones necesarias para conectar automáticamente cada dispositivo al router disponible con mejor intensidad de señal. Para ello, tendremos en cuenta la capacidad, el estado y la cobertura de cada router. Esta será la lógica principal de nuestro programa.
+
+2. PROGRAMAR EL ALGORITMO DE CONEXIÓN (red.py)
+    - [x] Crear una función para contar los dispositivos conectados a un router.
+    - [x] Crear una función para buscar el mejor router disponible.
+    - [x] Descartar los routers averiados, llenos o sin cobertura.
+    - [x] Comparar las intensidades de señal de los routers disponibles.
+    - [x] Crear una función para asignar las conexiones a los dispositivos.
+    - [x] Comprobar que el algoritmo funciona correctamente.
+
+Creamos una función que nos permite obtener información sobre el estado de la red, los dispositivos conectados a cada router, su porcentaje de ocupación y los dispositivos sin conexión. Devolvemos esta información mediante diccionarios y listas para poder utilizarla posteriormente en diferentes interfaces.
 
 3. ESTADO DE LA RED (red.py)
-    - [ ] Crear una función para obtener el estado de cada router.
-    - [ ] Obtener los dispositivos conectados a cada router.
-    - [ ] Calcular el porcentaje de ocupación de cada router.
-    - [ ] Identificar los dispositivos sin conexión.
+    - [x] Crear una función para obtener el estado de cada router.
+    - [x] Obtener los dispositivos conectados a cada router.
+    - [x] Calcular el porcentaje de ocupación de cada router.
+    - [x] Identificar los dispositivos sin conexión.
 
-4. SIMULACIÓN DE AVERÍAS (red.py)
+Creamos un menú principal para que el usuario pueda interactuar con el programa desde la terminal. Desde este archivo utilizamos las clases y funciones de red.py, separando así la lógica del programa de la interacción con el usuario.
+
+4. CREAR EL MENÚ PRINCIPAL BÁSICO (main.py)
+    - [x] Importar las clases y funciones de red.py.
+    - [x] Crear las listas de routers y dispositivos.
+    - [x] Crear el menú mediante un bucle while.
+    - [x] Programar la opción de añadir routers.
+    - [x] Programar la opción de añadir dispositivos y sus señales.
+    - [x] Incorporar la opción de asignar conexiones.
+    - [x] Incorporar la opción de mostrar el estado de la red.
+    - [x] Programar la opción de salir del programa.
+
+Añadimos diferentes comprobaciones para evitar que el usuario introduzca datos incorrectos que puedan provocar errores en el programa. Para ello, utilizamos funciones auxiliares, condicionales, bucles y try-except, permitiendo al usuario corregir los datos sin que el programa se cierre.
+
+5. VALIDACIÓN BÁSICA DE DATOS (main.py)
+    - [x] Comprobar que no existan nombres repetidos o vacíos.
+    - [x] Comprobar que las capacidades sean enteros positivos.
+    - [x] Comprobar que las señales introducidas sean válidas.
+    - [x] Controlar las opciones incorrectas del menú.
+
+## ENTREGA FINAL - DESARROLLO COMPLETO
+6. SIMULACIÓN DE AVERÍAS (red.py)
     - [ ] Crear una función para desactivar un router.
     - [ ] Identificar los dispositivos conectados al router averiado.
     - [ ] Desconectar los dispositivos afectados.
     - [ ] Reutilizar el algoritmo de conexión para intentar reconectarlos.
     - [ ] Comprobar que los demás dispositivos mantienen su conexión.
-
-5. CREAR EL MENÚ PRINCIPAL (main.py)
-    - [ ] Importar las clases y funciones de red.py.
-    - [ ] Crear las listas de routers y dispositivos.
-    - [ ] Crear el menú mediante un bucle while.
-    - [ ] Programar la opción de añadir routers.
-    - [ ] Programar la opción de añadir dispositivos y sus señales.
-    - [ ] Incorporar la opción de asignar conexiones.
-    - [ ] Incorporar la opción de mostrar el estado de la red.
-    - [ ] Incorporar la opción de simular averías.
-    - [ ] Programar la opción de salir del programa.
-
-6. VALIDACIÓN DE DATOS (main.py)
-    - [ ] Comprobar que no existan nombres repetidos o vacíos.
-    - [ ] Comprobar que las capacidades sean enteros positivos.
-    - [ ] Comprobar que las intensidades de señal sean válidas.
-    - [ ] Controlar las opciones incorrectas del menú.
-    - [ ] Gestionar los errores mediante condicionales y try-except.
+    - [ ] Incorporar la opción de simular averías al menú principal.
 
 7. GUARDAR Y CARGAR LA RED (archivos.py)
     - [ ] Importar la biblioteca json.
@@ -77,24 +92,22 @@ He utilizado algo de IA para poder guiarme de cuantos archivos necesitaremos par
     - [ ] Controlar posibles errores de lectura y escritura.
     - [ ] Conservar la red anterior si se produce un error al cargar.
     - [ ] Incorporar las opciones de guardar y cargar al menú principal.
+    - [ ] Crear un archivo JSON con una configuración de ejemplo.
 
-8. REALIZAR PRUEBAS (test_red.py)
-    - [ ] Comprobar la asignación al router con mejor señal.
-    - [ ] Comprobar situaciones con routers saturados.
-    - [ ] Comprobar situaciones sin cobertura.
-    - [ ] Comprobar situaciones con señales iguales.
+8. MEJORAR LA VALIDACIÓN DE DATOS
+    - [ ] Revisar las validaciones implementadas en la beta.
+    - [ ] Controlar posibles errores durante la simulación de averías.
+    - [ ] Validar los datos recuperados de los archivos JSON.
+    - [ ] Mejorar los mensajes de error del programa.
+    - [ ] Comprobar situaciones no contempladas anteriormente.
+
+9. REALIZAR PRUEBAS COMPLETAS (test_red.py)
+    - [ ] Repetir las pruebas realizadas en la versión beta.
     - [ ] Comprobar la reconexión de dispositivos ante averías.
-    - [ ] Comprobar la validación de entradas incorrectas.
+    - [ ] Comprobar averías sin posibilidad de reconexión.
     - [ ] Comprobar que se guardan y recuperan correctamente los datos.
+    - [ ] Comprobar la gestión de archivos incorrectos.
     - [ ] Corregir los errores encontrados.
-
-9. PREPARAR LA ENTREGA L3
-    - [ ] Comprobar que la versión beta sea ejecutable.
-    - [ ] Actualizar el README con las instrucciones de ejecución.
-    - [ ] Documentar las pruebas realizadas.
-    - [ ] Explicar las dificultades encontradas y el trabajo pendiente.
-    - [ ] Subir la versión beta a GitHub.
-    - [ ] Entregar el enlace al repositorio.
 
 10. MEJORAR LA INTERFAZ DEL PROGRAMA (OPCIONAL)
     - [ ] Investigar bibliotecas para crear interfaces gráficas.
@@ -104,15 +117,8 @@ He utilizado algo de IA para poder guiarme de cuantos archivos necesitaremos par
     - [ ] Sustituir el menú de terminal por botones y formularios.
     - [ ] Representar visualmente los routers y sus dispositivos.
     - [ ] Incorporar indicadores de ocupación y estado de la red.
+    - [ ] Incorporar las funciones de simulación de averías.
+    - [ ] Incorporar las funciones de guardar y cargar la red.
     - [ ] Comprobar el funcionamiento de la interfaz.
     - [ ] Añadir las dependencias en requirements.txt.
 
-11. PREPARAR LA ENTREGA FINAL
-    - [ ] Realizar las últimas pruebas del programa.
-    - [ ] Corregir y mejorar la organización del código.
-    - [ ] Añadir configuraciones de ejemplo.
-    - [ ] Actualizar el README.
-    - [ ] Preparar la memoria final en PDF.
-    - [ ] Grabar el vídeo de demostración.
-    - [ ] Subir e identificar la versión definitiva en GitHub.
-    - [ ] Realizar la entrega final.
